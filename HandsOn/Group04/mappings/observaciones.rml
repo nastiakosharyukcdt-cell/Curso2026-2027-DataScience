@@ -1,0 +1,68 @@
+@prefix rml: <http://semweb.mmlab.be/ns/rml#> .
+@prefix ql: <http://semweb.mmlab.be/ns/ql#> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ab: <http://smartcity.linkeddata.es/valencia-air-quality/ontology/AireBarrio#> .
+
+# Mapping de las observaciones horarias de calidad del aire (P2).
+# Requiere que el CSV tenga las columnas EstacionId y FechaHoraId
+# (se añaden en OpenRefine con openrefine/observaciones-id-operations.json).
+# Las celdas vacías no generan triples: Morph-KGC las ignora por defecto.
+
+<#Observacion>
+  rml:logicalSource [
+    rml:source "./csv/contaminacion-updated.csv" ;
+    rml:referenceFormulation ql:CSV
+  ] ;
+
+  rr:subjectMap [
+    rr:template "http://smartcity.linkeddata.es/valencia-air-quality/resource/AirQualityObservation/{EstacionId}/{FechaHoraId}" ;
+    rr:class ab:AirQualityObservation
+  ] ;
+
+  # Etiqueta legible (la autoevaluación exige un label en cada individuo)
+  rr:predicateObjectMap [
+    rr:predicate rdfs:label ;
+    rr:objectMap [ rr:template "{Estacion} {FechaHora}" ; rr:termType rr:Literal ; rr:datatype xsd:string ]
+  ] ;
+
+  # Enlace a la estación: mismo patrón de URI que usa P1 en estaciones
+  rr:predicateObjectMap [
+    rr:predicate ab:hasStation ;
+    rr:objectMap [
+      rr:template "http://smartcity.linkeddata.es/valencia-air-quality/resource/MonitoringStation/{EstacionId}" ;
+      rr:termType rr:IRI
+    ]
+  ] ;
+
+  rr:predicateObjectMap [
+    rr:predicate ab:observationTime ;
+    rr:objectMap [ rml:reference "FechaHora" ; rr:datatype xsd:dateTime ]
+  ] ;
+
+  # ---- Contaminantes ----
+  rr:predicateObjectMap [ rr:predicate ab:pm1Value ;   rr:objectMap [ rml:reference "PM1" ;   rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:pm25Value ;  rr:objectMap [ rml:reference "PM2.5" ; rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:pm10Value ;  rr:objectMap [ rml:reference "PM10" ;  rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:noValue ;    rr:objectMap [ rml:reference "NO" ;    rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:no2Value ;   rr:objectMap [ rml:reference "NO2" ;   rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:noxValue ;   rr:objectMap [ rml:reference "NOx" ;   rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:o3Value ;    rr:objectMap [ rml:reference "O3" ;    rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:so2Value ;   rr:objectMap [ rml:reference "SO2" ;   rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:coValue ;    rr:objectMap [ rml:reference "CO" ;    rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:nh3Value ;   rr:objectMap [ rml:reference "NH3" ;   rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:c7h8Value ;  rr:objectMap [ rml:reference "C7H8" ;  rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:c6h6Value ;  rr:objectMap [ rml:reference "C6H6" ;  rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:c8h10Value ; rr:objectMap [ rml:reference "C8H10" ; rr:datatype xsd:float ] ] ;
+
+  # ---- Ruido y meteorología ----
+  rr:predicateObjectMap [ rr:predicate ab:noiseLevel ;    rr:objectMap [ rml:reference "Ruido" ;                       rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:windSpeed ;     rr:objectMap [ rml:reference "Velocidad del viento" ;        rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:maxWindSpeed ;  rr:objectMap [ rml:reference "Velocidad maxima del viento" ; rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:windDirection ; rr:objectMap [ rml:reference "Direccion del viento" ;        rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:temperature ;   rr:objectMap [ rml:reference "Temperatura" ;                 rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:humidity ;      rr:objectMap [ rml:reference "Humedad relativa" ;            rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:pressure ;      rr:objectMap [ rml:reference "Presion" ;                     rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:radiation ;     rr:objectMap [ rml:reference "Radiacion" ;                   rr:datatype xsd:float ] ] ;
+  rr:predicateObjectMap [ rr:predicate ab:precipitation ; rr:objectMap [ rml:reference "Precipitacion" ;               rr:datatype xsd:float ] ] .

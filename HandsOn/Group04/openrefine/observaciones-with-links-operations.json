@@ -1,0 +1,34 @@
+[
+  {
+    "op": "core/recon",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "Estacion",
+    "config": {
+      "mode": "standard-service",
+      "service": "https://wikidata.reconci.link/en/api",
+      "identifierSpace": "http://www.wikidata.org/entity/",
+      "schemaSpace": "http://www.wikidata.org/prop/direct/",
+      "autoMatch": true,
+      "batchSize": 10,
+      "columnDetails": [],
+      "limit": 0
+    },
+    "description": "Reconcile cells in column Estacion to type null"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Estacion",
+    "expression": "grel:if(cell.recon.match != null, \"http://www.wikidata.org/entity/\" + cell.recon.match.id, \"\")",
+    "onError": "set-to-blank",
+    "newColumnName": "EstacionWikidataURI",
+    "columnInsertIndex": 9,
+    "description": "Create column EstacionWikidataURI at index 9 based on column Estacion using expression grel:if(cell.recon.match != null, \"http://www.wikidata.org/entity/\" + cell.recon.match.id, \"\")"
+  }
+]

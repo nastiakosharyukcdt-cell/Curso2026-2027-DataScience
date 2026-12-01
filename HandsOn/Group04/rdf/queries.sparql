@@ -1,0 +1,163 @@
+PREFIX ab:   <http://smartcity.linkeddata.es/valencia-air-quality/ontology/AireBarrio#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Q1. Número de individuos por clase
+# Esperado: 5 filas (District, DistrictGeometry, MonitoringStation, AirQualityObservation, Pollutant)
+
+SELECT ?clase (COUNT(DISTINCT ?individuo) AS ?numeroIndividuos)
+WHERE {
+    ?individuo a ?clase .
+    FILTER (STRSTARTS(STR(?clase), STR(ab:)))
+}
+GROUP BY ?clase
+ORDER BY ?clase 
+
+
+
+# Q2. Estaciones con su nombre
+# Esperado: 12 si se cargaron todas las estaciones del CSV.
+
+SELECT ?estacion ?nombreEstacion
+WHERE {
+    ?estacion a ab:MonitoringStation ;
+              ab:stationName ?nombreEstacion .
+}
+ORDER BY ?nombreEstacion
+
+
+
+# Q3. Observaciones de una estación en un día (ejemplo: Viveros, 3-7-2021)
+
+SELECT ?observacion ?fechaHora ?valorNO2 ?valorO3
+WHERE {
+    ?observacion a ab:AirQualityObservation ;
+                 ab:hasStation ?estacion ;
+                 ab:observationTime ?fechaHora .
+
+    ?estacion ab:stationName "Viveros" .
+
+    OPTIONAL { ?observacion ab:no2Value ?valorNO2 }
+    OPTIONAL { ?observacion ab:o3Value ?valorO3 }
+
+    FILTER (STRSTARTS(STR(?fechaHora), "2021-07-03"))
+}
+ORDER BY ?fechaHora
+
+
+# Q4. Media de NO2 por estación (solo observaciones con valor)
+
+SELECT ?nombreEstacion
+       (AVG(?valorNO2) AS ?mediaNO2)
+       (COUNT(?valorNO2) AS ?numeroMediciones)
+WHERE {
+    ?observacion ab:hasStation ?estacion ;
+                 ab:no2Value ?valorNO2 .
+
+    ?estacion ab:stationName ?nombreEstacion .
+}
+GROUP BY ?nombreEstacion
+ORDER BY DESC(?mediaNO2)
+
+
+
+# Q5. Las 5 observaciones con mayor PM10
+
+SELECT ?nombreEstacion ?fechaHora ?valorPM10
+WHERE {
+    ?observacion ab:hasStation ?estacion ;
+                 ab:observationTime ?fechaHora ;
+                 ab:pm10Value ?valorPM10 .
+
+    ?estacion ab:stationName ?nombreEstacion .
+}
+ORDER BY DESC(?valorPM10)
+LIMIT 5
+
+
+
+# Q6. Distritos y número de geometrías
+# Esperado: POBLATS DEL NORD (código 17) con 4; el resto con 1.
+
+SELECT ?nombreDistrito ?codigoDistrito
+       (COUNT(?geometria) AS ?numeroGeometrias)
+WHERE {
+    ?distrito a ab:District ;
+              ab:districtName ?nombreDistrito ;
+              ab:districtCode ?codigoDistrito .
+
+    OPTIONAL { ?distrito ab:hasGeometry ?geometria }
+}
+GROUP BY ?nombreDistrito ?codigoDistrito
+ORDER BY ?codigoDistrito
+
+
+
+
+# Q7. Control: individuos sin etiqueta (rdfs:label)
+# Esperado: vacía (lo exige la checklist de HO4).
+
+SELECT ?individuo ?clase
+WHERE {
+    ?individuo a ?clase .
+
+    FILTER (STRSTARTS(STR(?clase), STR(ab:)))
+
+    FILTER NOT EXISTS {
+        ?individuo rdfs:label ?etiqueta
+    }
+}
+LIMIT 20
+
+
+
+# Q8. Control: observaciones sin estación o sin fecha
+# Esperado: vacía.
+
+SELECT ?observacion
+WHERE {
+    ?observacion a ab:AirQualityObservation .
+
+    FILTER (
+        NOT EXISTS { ?observacion ab:hasStation ?estacion } ||
+        NOT EXISTS { ?observacion ab:observationTime ?fechaHora }
+    )
+}
+LIMIT 20
+
+
+# Q9. Observaciones de calidad del aire del distrito 7
+# Distrito:L'OLIVERETA
+
+
+SELECT ?nombreDistrito ?nombreEstacion ?fechaHora ?valorNO2 ?valorPM10
+WHERE {
+    ?distrito a ab:District ;
+              ab:districtCode 7 ;
+              ab:districtName ?nombreDistrito .
+
+    ?estacion a ab:MonitoringStation ;
+              ab:belongsToDistrict ?distrito ;
+              ab:stationName ?nombreEstacion .
+
+    ?observacion a ab:AirQualityObservation ;
+                 ab:hasStation ?estacion ;
+                 ab:observationTime ?fechaHora .
+
+    OPTIONAL { ?observacion ab:no2Value ?valorNO2 }
+    OPTIONAL { ?observacion ab:pm10Value ?valorPM10 }
+}
+ORDER BY ?nombreEstacion ?fechaHora
+LIMIT 100
+
+
+
+# Q10. Número de contaminantes medidos por las estaciones
+
+
+SELECT (COUNT(DISTINCT ?contaminante) AS ?numeroContaminantes)
+WHERE {
+    ?estacion ab:measuresPollutant ?contaminante .
+
+    ?contaminante a ab:Pollutant ;
+                  ab:pollutantCode ?codigoContaminante .
+}

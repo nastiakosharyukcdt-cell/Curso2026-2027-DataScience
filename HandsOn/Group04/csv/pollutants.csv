@@ -1,0 +1,14 @@
+pollutantCode,nombre
+PM1,PM1
+PM2.5,PM2.5
+PM10,PM10
+NO,monóxido de nitrógeno
+NO2,dióxido de nitrógeno
+NOx,óxidos de nitrógeno
+O3,ozono
+SO2,dióxido de azufre
+CO,monóxido de carbono
+NH3,amoníaco
+C7H8,tolueno
+C6H6,benceno
+C8H10,xileno

@@ -1,0 +1,14 @@
+pollutantCode,nombre,wikidataURI
+PM1,PM1,http://www.wikidata.org/entity/Q142337823
+PM2.5,PM2.5,http://www.wikidata.org/entity/Q48035814
+PM10,PM10,http://www.wikidata.org/entity/Q1056863
+NO,óxido nítrico,http://www.wikidata.org/entity/Q207843
+NO2,dióxido de nitrógeno,http://www.wikidata.org/entity/Q207895
+NOx,óxido de nitrógeno,http://www.wikidata.org/entity/Q424418
+O3,ozono,http://www.wikidata.org/entity/Q36933
+SO2,dióxido de azufre,http://www.wikidata.org/entity/Q5282
+CO,monóxido de carbono,http://www.wikidata.org/entity/Q2025
+NH3,amoníaco,http://www.wikidata.org/entity/Q4087
+C7H8,tolueno,http://www.wikidata.org/entity/Q15779
+C6H6,benceno,http://www.wikidata.org/entity/Q2270
+C8H10,xileno,http://www.wikidata.org/entity/Q208366

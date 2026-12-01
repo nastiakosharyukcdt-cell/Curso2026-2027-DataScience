@@ -1,0 +1,176 @@
+[
+  {
+    "op": "core/recon",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "config": {
+      "mode": "standard-service",
+      "service": "https://wikidata.reconci.link/es/api",
+      "identifierSpace": "http://www.wikidata.org/entity/",
+      "schemaSpace": "http://www.wikidata.org/prop/direct/",
+      "autoMatch": true,
+      "batchSize": 10,
+      "columnDetails": [],
+      "limit": 0
+    },
+    "description": "Reconcile cells in column nombre to type null"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "similarValue": "PM1",
+    "judgment": "matched",
+    "match": {
+      "id": "Q142337823",
+      "name": "PM1",
+      "types": [
+        "Q498957"
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item PM1 (Q142337823) for cells containing \"PM1\" in column nombre"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "similarValue": "PM2.5",
+    "judgment": "matched",
+    "match": {
+      "id": "Q48035814",
+      "name": "PM2.5",
+      "types": [
+        "Q498957"
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item PM2.5 (Q48035814) for cells containing \"PM2.5\" in column nombre"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "similarValue": "PM10",
+    "judgment": "matched",
+    "match": {
+      "id": "Q1056863",
+      "name": "PM10",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item PM10 (Q1056863) for cells containing \"PM10\" in column nombre"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "similarValue": "óxidos de nitrógeno",
+    "judgment": "matched",
+    "match": {
+      "id": "Q424418",
+      "name": "óxido de nitrógeno",
+      "types": [
+        "Q47154513"
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item óxido de nitrógeno (Q424418) for cells containing \"óxidos de nitrógeno\" in column nombre"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "similarValue": "ozono",
+    "judgment": "matched",
+    "match": {
+      "id": "Q36933",
+      "name": "ozono",
+      "types": [
+        "Q2512777",
+        "Q428653",
+        "Q113145171"
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item ozono (Q36933) for cells containing \"ozono\" in column nombre"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "similarValue": "benceno",
+    "judgment": "matched",
+    "match": {
+      "id": "Q2270",
+      "name": "benceno",
+      "types": [
+        "Q113145171"
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item benceno (Q2270) for cells containing \"benceno\" in column nombre"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "similarValue": "xileno",
+    "judgment": "matched",
+    "match": {
+      "id": "Q208366",
+      "name": "xileno",
+      "types": [
+        "Q15711994"
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item xileno (Q208366) for cells containing \"xileno\" in column nombre"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "nombre",
+    "expression": "grel:if(cells[\"nombre\"].recon.match != null, \"http://www.wikidata.org/entity/\" + cells[\"nombre\"].recon.match.id, \"\")",
+    "onError": "set-to-blank",
+    "newColumnName": "wikidataURI",
+    "columnInsertIndex": 2,
+    "description": "Create column wikidataURI at index 2 based on column nombre using expression grel:if(cells[\"nombre\"].recon.match != null, \"http://www.wikidata.org/entity/\" + cells[\"nombre\"].recon.match.id, \"\")"
+  }
+]

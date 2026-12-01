@@ -1,0 +1,116 @@
+PREFIX ab:   <http://smartcity.linkeddata.es/valencia-air-quality/ontology/AireBarrio#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+
+# Q1. Contaminantes con su código y su entidad de Wikidata
+# Esperado: 13 filas.
+
+
+SELECT ?contaminante ?codigoContaminante ?enlaceWikidata
+WHERE {
+    ?contaminante a ab:Pollutant ;
+                  ab:pollutantCode ?codigoContaminante ;
+                  owl:sameAs ?enlaceWikidata .
+}
+ORDER BY ?codigoContaminante
+
+
+
+# Q2. Número de contaminantes enlazados con Wikidata
+# Esperado: 13 con el RDF stations-pollutants-with-links.ttl actual.
+
+SELECT (COUNT(DISTINCT ?contaminante) AS ?numeroContaminantesEnlazados)
+WHERE {
+    ?contaminante a ab:Pollutant ;
+                  owl:sameAs ?enlaceWikidata .
+}
+
+
+# Q3. Estaciones que miden contaminantes enlazados con Wikidata
+# Esperado: 72 filas, una por cada combinación estación-contaminante.
+
+
+SELECT DISTINCT ?nombreEstacion ?codigoContaminante ?enlaceWikidata
+WHERE {
+    ?estacion a ab:MonitoringStation ;
+              ab:stationName ?nombreEstacion ;
+              ab:measuresPollutant ?contaminante .
+
+    ?contaminante a ab:Pollutant ;
+                  ab:pollutantCode ?codigoContaminante ;
+                  owl:sameAs ?enlaceWikidata .
+}
+ORDER BY ?nombreEstacion ?codigoContaminante
+
+
+
+# Q4. Estaciones de un distrito que miden contaminantes enlazados
+# Esperado: estaciones de Olivereta (código 7) y sus 5 contaminantes enlazados.
+
+SELECT DISTINCT ?nombreDistrito ?nombreEstacion ?codigoContaminante ?enlaceWikidata
+WHERE {
+    ?distrito a ab:District ;
+              ab:districtCode 7 ;
+              ab:districtName ?nombreDistrito .
+
+    ?estacion a ab:MonitoringStation ;
+              ab:belongsToDistrict ?distrito ;
+              ab:stationName ?nombreEstacion ;
+              ab:measuresPollutant ?contaminante .
+
+    ?contaminante a ab:Pollutant ;
+                  ab:pollutantCode ?codigoContaminante ;
+                  owl:sameAs ?enlaceWikidata .
+}
+ORDER BY ?nombreEstacion ?codigoContaminante
+
+
+
+# Q5. Distritos enlazados con su nombre, código y entidad de Wikidata
+# Esperado: una fila por distrito reconciliado(19).
+
+SELECT ?nombreDistrito ?codigoDistrito ?enlaceWikidata
+WHERE {
+    ?distrito a ab:District ;
+              ab:districtName ?nombreDistrito ;
+              ab:districtCode ?codigoDistrito ;
+              owl:sameAs ?enlaceWikidata .
+}
+ORDER BY ?codigoDistrito
+
+
+
+# Q6. Contaminantes enlazados por estación y distrito
+# Esperado: 72 filas con el nombre de la estación, el código del distrito, el código del contaminante y su enlace de Wikidata.
+
+SELECT DISTINCT ?nombreEstacion ?codigoDistrito ?codigoContaminante ?enlaceWikidata
+WHERE {
+    ?estacion a ab:MonitoringStation ;
+              ab:stationName ?nombreEstacion ;
+              ab:belongsToDistrict ?distrito ;
+              ab:measuresPollutant ?contaminante .
+
+    ?distrito ab:districtCode ?codigoDistrito .
+
+    ?contaminante a ab:Pollutant ;
+                  ab:pollutantCode ?codigoContaminante ;
+                  owl:sameAs ?enlaceWikidata .
+}
+ORDER BY ?codigoDistrito ?nombreEstacion ?codigoContaminante
+
+# Q7. Comprobar si existe al menos un contaminante enlazado
+# Esperado: true.
+
+ASK {
+    ?contaminante a ab:Pollutant ;
+                  owl:sameAs ?enlaceWikidata .
+}
+
+
+# Q8. Comprobar si existe al menos un distrito enlazado
+# Esperado: true.
+
+ASK {
+    ?distrito a ab:District ;
+              owl:sameAs ?enlaceWikidata .
+}

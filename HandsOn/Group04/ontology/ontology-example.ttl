@@ -1,0 +1,88 @@
+# Ejemplo de instanciación de la Ontología 
+@prefix ab:  <http://smartcity.linkeddata.es/valencia-air-quality/ontology/AireBarrio#> .
+@prefix st:  <http://smartcity.linkeddata.es/valencia-air-quality/resource/MonitoringStation/> .
+@prefix dis: <http://smartcity.linkeddata.es/valencia-air-quality/resource/District/> .
+@prefix geo: <http://smartcity.linkeddata.es/valencia-air-quality/resource/DistrictGeometry/> .
+@prefix pol: <http://smartcity.linkeddata.es/valencia-air-quality/resource/Pollutant/> .
+@prefix ovi: <http://smartcity.linkeddata.es/valencia-air-quality/resource/AirQualityObservation/viveros/> .
+@prefix oov: <http://smartcity.linkeddata.es/valencia-air-quality/resource/AirQualityObservation/valencia-olivereta/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Estaciones
+st:viveros  a  ab:MonitoringStation ;
+    ab:stationName  "Viveros"^^xsd:string ;
+    ab:belongsToDistrict  dis:5 ;
+    ab:measuresPollutant  pol:NO2 , pol:O3 .
+
+st:valencia-olivereta  a  ab:MonitoringStation ;
+    ab:stationName  "Valencia Olivereta"^^xsd:string ;
+    ab:belongsToDistrict  dis:7 ;
+    ab:measuresPollutant  pol:NO2 .
+
+# Distritos y geometría
+dis:5  a  ab:District ;
+    ab:districtCode  5 ;
+    ab:districtName  "LA SAIDIA"^^xsd:string ;
+    ab:area  "1943931.5"^^xsd:double ;
+    ab:hasGeometry  geo:2 .
+
+dis:7  a  ab:District ;
+    ab:districtCode  7 ;
+    ab:districtName  "L'OLIVERETA"^^xsd:string .
+
+geo:2  a  ab:DistrictGeometry ;
+    ab:geometryWKT  "POLYGON ((724502.5400026024 4374248.089897188, 724673.7260026024 4374059.589897188, 724695.1000026021 4374036.5908971885, 724879.1610026029 4373867.590897191, 725017.2850026027 4373747.090897192, 725246.8460026025 4373567.090897193, 725317.7210026025 4373557.090897195, 725415.0320026025 4373543.090897194, 725515.4700026026 4373506.589897194, 725631.3440026025 4373442.089897194, 725771.6550026033 4373338.589897192, 725832.8430026033 4373281.090897194, 725851.5300026033 4373263.090897195, 725968.7170026032 4373181.090897194, 725989.654002603 4373166.590897195, 726163.5280026029 4373035.590897196, 726235.403002603 4372987.090897197, 726315.5900026029 4372958.089897197, 726365.4030026032 4373025.089897195, 726433.5910026033 4373055.088897195, 726653.5940026037 4373690.584897194, 726722.0310026048 4373888.582897191, 726740.9070026041 4373943.082897191, 726743.0320026041 4373961.082897192, 726640.0320026042 4374054.582897189, 726582.9070026041 4373992.08289719, 726481.9710026042 4374022.583897191, 726390.4080026041 4374050.08389719, 726295.9710026043 4374078.08389719, 726283.0960026041 4374044.583897191, 726241.5340026042 4374059.583897188, 726232.9710026041 4374039.58389719, 726198.9720026043 4374050.083897191, 726257.0340026044 4374169.08389719, 726315.1590026045 4374236.082897188, 726162.5969026048 4374380.786997186, 726060.099002605 4374477.082897189, 725933.9750026042 4374589.581897187, 725844.9380026046 4374666.201797186, 725831.8510026042 4374676.081897186, 725621.1020026043 4374614.582897186, 725527.227002604 4374586.583897186, 725431.7270026039 4374556.083897186, 725267.3520026036 4374504.584897188, 725125.3520026035 4374458.585897186, 724821.352002603 4374354.087897187, 724784.9140026027 4374342.587897189, 724720.0390026026 4374321.588897189, 724502.5400026024 4374248.089897188))"^^xsd:string .
+
+# Contaminantes
+pol:NO2  a  ab:Pollutant ;
+    ab:pollutantCode  "NO2"^^xsd:string .
+
+pol:O3  a  ab:Pollutant ;
+    ab:pollutantCode  "O3"^^xsd:string .
+
+# Observaciones
+
+# Viveros, 2021-07-03T14:00:00
+ovi:2021-07-03T14-00  a  ab:AirQualityObservation ;
+    ab:hasStation  st:viveros ;
+    ab:observationTime  "2021-07-03T14:00:00"^^xsd:dateTime ;
+    ab:noValue  "4"^^xsd:float ;
+    ab:no2Value  "9"^^xsd:float ;
+    ab:noxValue  "15"^^xsd:float ;
+    ab:o3Value  "94"^^xsd:float ;
+    ab:so2Value  "3"^^xsd:float ;
+    ab:windSpeed  "1.1"^^xsd:float ;
+    ab:windDirection  "135"^^xsd:float ;
+    ab:temperature  "27.0"^^xsd:float ;
+    ab:humidity  "87"^^xsd:float ;
+    ab:pressure  "1000"^^xsd:float ;
+    ab:radiation  "857"^^xsd:float ;
+    ab:precipitation  "0.0"^^xsd:float ;
+    ab:maxWindSpeed  "5.4"^^xsd:float .
+
+# Viveros, 2021-07-04T18:00:00
+ovi:2021-07-04T18-00  a  ab:AirQualityObservation ;
+    ab:hasStation  st:viveros ;
+    ab:observationTime  "2021-07-04T18:00:00"^^xsd:dateTime ;
+    ab:noValue  "2"^^xsd:float ;
+    ab:no2Value  "7"^^xsd:float ;
+    ab:noxValue  "10"^^xsd:float ;
+    ab:so2Value  "3"^^xsd:float ;
+    ab:windSpeed  "5.2"^^xsd:float ;
+    ab:windDirection  "47"^^xsd:float ;
+    ab:temperature  "27.0"^^xsd:float ;
+    ab:humidity  "96"^^xsd:float ;
+    ab:pressure  "998"^^xsd:float ;
+    ab:radiation  "304"^^xsd:float ;
+    ab:precipitation  "0.0"^^xsd:float ;
+    ab:maxWindSpeed  "13.2"^^xsd:float .
+
+# Valencia Olivereta, 2022-05-10T04:00:00
+oov:2022-05-10T04-00  a  ab:AirQualityObservation ;
+    ab:hasStation  st:valencia-olivereta ;
+    ab:observationTime  "2022-05-10T04:00:00"^^xsd:dateTime ;
+    ab:noValue  "2"^^xsd:float ;
+    ab:no2Value  "30"^^xsd:float ;
+    ab:noxValue  "33"^^xsd:float ;
+    ab:pm25Value  "11"^^xsd:float ;
+    ab:pm10Value  "20"^^xsd:float .

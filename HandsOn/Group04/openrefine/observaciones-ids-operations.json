@@ -1,0 +1,30 @@
+[
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Estacion",
+    "expression": "grel:value.trim().toLowercase().replace(/[^a-z0-9]+/, \"-\")",
+    "onError": "set-to-blank",
+    "newColumnName": "EstacionId",
+    "columnInsertIndex": 8,
+    "description": "Crear EstacionId  para construir las URIs de estaciones y observaciones"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "FechaHora",
+    "expression": "grel:cells[\"Fecha\"].value.toString() + \"T\" + cells[\"Hora\"].value.toString().replace(\":\", \"-\")",
+    "onError": "set-to-blank",
+    "newColumnName": "FechaHoraId",
+    "columnInsertIndex": 7,
+    "description": "Crear FechaHoraId (2021-07-03T14-00) para la URI de la observación, sin ':' que se codificaría como %3A"
+  }
+]
+
+
